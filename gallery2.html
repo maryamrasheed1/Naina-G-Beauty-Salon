@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery 2</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <style>
+    /* ============== ROOT PALETTE & RESET ============== */
+    :root{
+      --font-head:"Marcellus",serif;
+      --font-body:"Manrope",sans-serif;
+
+      --bg:#F7F3ED;        /* Fantasy */
+      --surface:#EFD8D6;   /* Vanilla Ice */
+      --muted:#C2C6B9;     /* Silver Sand */
+      --accent:#DBA1A2;    /* Rose */
+      --ink:#422B23;       /* Tobago */
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      font-family:var(--font-body);
+      color:var(--ink);
+      background:var(--bg);        /* removed body background image */
+      line-height:1.8;
+      overflow-x:hidden;
+      max-width:100vw;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;height:auto;display:block}
+
+    /* ============== GALLERY SCROLL SECTION ============== */
+    .gallery-scroll-section{
+      padding:3rem 1rem 4rem;
+      max-width:1300px;
+      margin:0 auto;
+      text-align:center;
+      background:var(--surface);
+      border:1px solid var(--muted);
+      box-shadow:0 10px 30px rgba(66,43,35,.08);
+    }
+
+    .gallery-scroll-section h2{
+      color:var(--ink);
+      font-family:var(--font-head);
+      font-size:2.2rem;
+      letter-spacing:.2px;
+      margin-bottom:2rem;
+    }
+
+    .gallery-scroll{
+      display:flex;
+      gap:1.5rem;
+      padding-bottom:1rem;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;
+      -webkit-overflow-scrolling:touch;
+    }
+    .gallery-scroll::-webkit-scrollbar{display:none}
+    .gallery-scroll{ -ms-overflow-style:none; scrollbar-width:none }
+
+    .gallery-scroll img{
+      flex:0 0 auto;
+      width:360px; height:480px;
+      object-fit:cover;
+      border-radius:12px;
+      border:1px solid var(--muted);
+      background:var(--muted);               /* placeholder bg while loading */
+      box-shadow:0 4px 12px rgba(66,43,35,.12);
+      scroll-snap-align:center;
+      transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease, border-radius .3s ease;
+      cursor:pointer;
+      will-change:transform;
+    }
+    .gallery-scroll img:hover{
+      transform:scale(1.05);
+      box-shadow:0 8px 24px rgba(66,43,35,.18);
+      border-color:var(--accent);
+      border-radius:16px;
+    }
+
+    /* Back button */
+    .back-gallery-button{
+      display:inline-block;
+      margin-top:2.5rem;
+      background:var(--ink);
+      color:var(--bg);
+      padding:.75rem 1.5rem;
+      border-radius:10px;
+      font-weight:700;
+      transition:background .2s,color .2s,border-color .2s;
+      border:1px solid var(--ink);
+    }
+    .back-gallery-button:hover{
+      background:var(--accent);
+      color:var(--ink);
+      border-color:var(--accent);
+    }
+
+    /* Dots */
+    .scroll-dots{
+      display:flex; justify-content:center; gap:10px; margin-top:1.5rem;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:50%;
+      background-color:var(--muted); opacity:.7; transition:opacity .2s, transform .2s, background-color .2s;
+    }
+    .dot.active{ opacity:1; background-color:var(--accent); transform:scale(1.05) }
+
+    /* ============== Responsive ============== */
+    @media (max-width:768px){
+      .gallery-scroll img{ width:240px; height:320px }
+      .gallery-scroll-section h2{ font-size:1.8rem }
+      .back-gallery-button{ padding:.5rem 1rem; width:60%; max-width:280px; font-size:.9rem }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="gallery-scroll-section">
+    <h2>Laal Dupatta Co.</h2>
+
+    <div class="gallery-scroll" id="galleryScroll">
+      <img src="SBA02163.JPG" alt="Image 1" loading="lazy">
+      <img src="SBA02157.JPG" alt="Image 2" loading="lazy">
+      <img src="SBA02161.JPG" alt="Image 3" loading="lazy">
+      <img src="SBA02156.JPG" alt="Image 4" loading="lazy">
+      <img src="SBA02173.JPG" alt="Image 5" loading="lazy">
+      <img src="SBA02158.JPG" alt="Image 6" loading="lazy">
+    </div>
+
+    <!-- Dots -->
+    <div class="scroll-dots" id="scrollDots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <a href="gallery.html" class="back-gallery-button">Back to Gallery</a>
+  </section>
+
+  <script>
+    const scrollContainer = document.getElementById("galleryScroll");
+    const dots = document.querySelectorAll(".dot");
+    const images = scrollContainer.querySelectorAll("img");
+
+    function getGapPx(){
+      const gap = getComputedStyle(scrollContainer).gap || "0px";
+      return parseFloat(gap);
+    }
+
+    function updateActiveDot(){
+      if(!images.length) return;
+      const gapPx = getGapPx();
+      const itemWidth = images[0].getBoundingClientRect().width + gapPx;
+      const index = Math.round(scrollContainer.scrollLeft / itemWidth);
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+    }
+
+    // Update on scroll (debounced a touch)
+    let scrollTimeout;
+    scrollContainer.addEventListener("scroll", () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(updateActiveDot, 80);
+    });
+
+    // Click dots to jump
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        const target = images[index];
+        if (!target) return;
+        scrollContainer.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+      });
+    });
+
+    // Run once on load
+    updateActiveDot();
+    window.addEventListener("resize", updateActiveDot);
+  </script>
+</body>
+</html>

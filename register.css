@@ -1,0 +1,108 @@
+:root{
+  /* Fonts */
+  --font-head: "Marcellus", serif;
+  --font-body: "Manrope", sans-serif;
+
+  /* Palette */
+  --bg:#F7F3ED;        /* Fantasy */
+  --surface:#EFD8D6;   /* Vanilla Ice */
+  --muted:#C2C6B9;     /* Silver Sand */
+  --accent:#DBA1A2;    /* Rose */
+  --ink:#422B23;       /* Tobago */
+}
+
+/* Reset & base */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: var(--font-body);
+  background:var(--bg);
+  color:var(--ink);
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;
+}
+
+/* Layout */
+.container{
+  display:flex;width:80%;max-width:1000px;
+  background:var(--surface);
+  border:1px solid var(--muted);
+  border-radius:16px; overflow:hidden;
+  box-shadow:0 10px 30px rgba(66,43,35,.08);
+  height: 500px;
+   background: var(--surface);
+}
+.image-side{
+  flex:1;background:url(logoo.png) center/cover no-repeat;display:none;
+}
+@media (min-width:768px){ .image-side{display:block} }
+
+.form-side{flex:1;padding:30px;max-width:540px;margin-inline:auto}
+
+/* Type */
+h2{font-size:30px;font-weight:800;color:var(--ink);margin-bottom:24px;font-family:var(--font-head),}
+form label{display:block;font-weight:600;margin-top:12px;color:var(--ink);opacity:.9}
+
+/* Inputs */
+form input{
+  width:100%;padding:8px;margin-top:6px;font-size:14px;
+  background:#fff; /* keeps contrast high */
+  border:1px solid var(--muted); border-radius:12px; transition:.2s;
+}
+form input:focus{
+  border-color:var(--accent);
+  outline:0;
+  box-shadow:0 0 0 3px rgba(219,161,162,.35); /* Rose focus */
+}
+
+/* Button */
+button{
+  width:100%;margin-top:20px;height:40px;border:0;border-radius:12px;
+  background:var(--ink); color:var(--bg); font-weight:700; cursor:pointer; transition:.2s;
+}
+button:hover{filter:brightness(1.05)}
+button:active{transform:scale(.99)}
+button:focus{box-shadow:0 0 0 3px rgba(219,161,162,.35)}
+
+/* Links & helpers */
+.login-link,.register-link{
+  text-align:center;margin-top:16px;font-size:14px;color:var(--ink);opacity:.9;
+}
+.login-link a,.register-link a{
+  color:var(--ink);font-weight:600;text-decoration:none;transition:color .2s;
+}
+.login-link a:hover,.register-link a:hover{color:var(--accent);text-decoration:underline}
+
+/* Toasts – kept within palette */
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:1000;display:flex;flex-direction:column;align-items:center;pointer-events:none;
+}
+.toast-message{
+  min-width:250px;max-width:90%;
+  padding:12px 20px;border-radius:12px;margin-bottom:10px;
+  opacity:0;visibility:hidden;transform:translateY(20px);
+  transition:opacity .3s, transform .3s, visibility .3s;
+  box-shadow:0 4px 12px rgba(66,43,35,.18); text-align:center; font-size:.95rem;
+}
+.toast-message.show{opacity:1;visibility:visible;transform:translateY(0)}
+.toast-message.success{background:var(--ink); color:var(--bg)}
+.toast-message.error{background:var(--accent); color:var(--ink)}
+.toast-message.info{background:var(--muted); color:var(--ink)}
+
+/* Motion */
+@keyframes slideIn{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.slide-in{animation:slideIn 1s ease-out}
+
+/* ---------- Small phones ---------- */
+@media (max-width:480px){
+  body{padding:1rem;align-items:flex-start}
+  .container{flex-direction:column;width:90%}
+  .image-side{display:none}
+  .form-side{width:100%;padding:18px}
+  h2{font-size:20px;text-align:center}
+  form label{font-size:.8rem}
+  form input{font-size:14px;padding:10px}
+  button{font-size:14px;height:44px}
+  .login-link,.register-link{font-size:.8rem}
+  .toast-message{font-size:.8rem;min-width:200px;padding:10px 14px}
+}

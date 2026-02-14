@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="register.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Left Visual Side -->
+    <div class="image-side"></div>
+
+    <!-- Right Form Side -->
+    <div class="form-side slide-in">
+      <h2>Admin Login</h2>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Admin Email</label>
+        <input type="email" id="adminEmail" name="email" placeholder="Enter admin email" required />
+
+        <label for="adminPassword">Admin Password</label>
+        <input type="password" id="adminPassword" name="password" placeholder="Enter admin password" required />
+
+        <button type="submit">Login</button>
+
+        <p class="login-link">
+          Not registered? <a href="admin-register.html">Register as Admin</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-message" style="display: none;"></div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5000"; // change to your live URL in production
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value.trim();
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/admin/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.token) {
+          localStorage.setItem('adminToken', data.token);
+          window.location.href = 'admin.html';
+        } else {
+          showToast(data.message || 'Login failed');
+        }
+      } catch (error) {
+        console.error('Login Error:', error);
+        showToast('An error occurred. Please try again.');
+      }
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

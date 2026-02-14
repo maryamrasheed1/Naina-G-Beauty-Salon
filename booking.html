@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking | Naina G Beauty Salon</title>
+  <link rel="stylesheet" href="booking.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="icon" type="image/png" href="favicon.png">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- Separate HEADER -->
+<header class="site-header">
+  <div class="header-flex">
+     <!-- Hamburger toggle button for mobile -->
+          <button id="menuToggle" class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </button>
+    <div class="header-logo">
+      <img src="logoo.png" alt="Naina G Beauty Salon Logo" />
+    </div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" >About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html" class="active">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <!-- BOOKING HERO -->
+  <section class="booking-hero">
+    <div class="container">
+      <h1>Book Your Appointment</h1>
+      <p>Fill in your details and we’ll confirm your booking shortly.</p>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="booking-form-section">
+    <div class="container">
+      <form id="bookingForm"  class="booking-form">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required/>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" required/>
+        </div>
+   <div class="form-group">
+  <label for="service">Select Services *</label>
+  <div class="multi-select" id="multiSelect">
+    <div class="selected-items" id="selectedItems">Click to select services...</div>
+    <span class="arrow">&#9662;</span> 
+    <div class="options" id="options">
+      <div data-value="haircut">Haircut & Styling</div>
+      <div data-value="facial">Facial</div>
+      <div data-value="makeup">Makeup</div>
+      <div data-value="massage">Massage</div>
+      <div data-value="threading">Threading & Waxing</div>
+      <div data-value="haircolor">Hair Coloring</div>
+    </div>
+  </div>
+  <!-- hidden input to send selected values -->
+  <input type="hidden" name="services" id="servicesInput">
+</div>
+
+        <div class="form-group">
+          <label for="date">Preferred Date *</label>
+          <input type="date" id="date" name="date" required/>
+        </div>
+        <div class="form-group">
+          <label for="time">Preferred Time *</label>
+          <input type="time" id="time" name="time" required/>
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary">Submit Booking</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+ <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <img src="logoo.png" alt="Naina G Beauty Logo" class="footer-logo" />
+      </div>
+      <div class="footer-address">
+  <h3>Address</h3>
+  <p>
+    <a href="https://www.google.com/maps?q=16+H+Sultan+Town,+Lahore,+Pakistan" target="_blank" class="map-link">
+      <i class="fas fa-map-marker-alt"></i> 16 H Sultan Town, Lahore, Pakistan
+    </a>
+  </p>
+  <p>Phone: <a href="tel:+923224242402">+92 322 4242402</a></p>
+</div>
+      <div class="footer-social-section">
+        <h3>Connect With Us</h3>
+        <div class="footer-social">
+          <a href="https://l.instagram.com/?u=https%3A%2F%2Fyoutube.com%2F%40nainagbeautysalon%3Fsi%3DHhVuMrHlUOGzAumC%26fbclid%3DPAZXh0bgNhZW0CMTEAAacbJq-VWwUv_2--DrxKp1jylngL1Yzi4NVcgv5n6yP6UmgNZWsuzoA48rNdeA_aem_QsuK2bI1NilYihsRCati2w&e=AT0XOrLWiofvpSjkYYnG80MF9ueHDc24VYd5I5P_oh77m3_lU9VFOoUl_kcG_F3jWo6c7zthHdagd5nfM7TMUKaiEHV54OplZgS_Tbo" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.instagram.com/naina_g_beauty_salon/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/92324434330" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="back-to-top" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Naina G Beauty Salon | All rights reserved.</p>
+    </div>
+  </footer>
+    <div id="toast"></div>
+
+</body>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.navbar ul');
+
+  // Toggle menu open/close
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation(); // Prevent click from bubbling to document
+    navLinks.classList.toggle('show');
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('show') && !navLinks.contains(e.target) && !toggle.contains(e.target)) {
+      navLinks.classList.remove('show');
+    }
+  });
+</script>
+<script>
+  const multiSelect = document.getElementById("multiSelect");
+  const selectedItems = document.getElementById("selectedItems");
+  const options = document.getElementById("options");
+  const servicesInput = document.getElementById("servicesInput");
+
+  let selectedValues = [];
+
+  // toggle dropdown
+  multiSelect.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("tag") && e.target.tagName !== "SPAN") {
+      options.style.display = options.style.display === "block" ? "none" : "block";
+    }
+  });
+
+  // select option
+  options.querySelectorAll("div").forEach(option => {
+    option.addEventListener("click", () => {
+      const value = option.getAttribute("data-value");
+      const text = option.innerText;
+
+      if (!selectedValues.includes(value)) {
+        selectedValues.push(value);
+        renderTags();
+      }
+      options.style.display = "none";
+    });
+  });
+
+  function renderTags() {
+    selectedItems.innerHTML = "";
+    selectedValues.forEach(val => {
+      const option = options.querySelector(`[data-value="${val}"]`);
+      const tag = document.createElement("div");
+      tag.classList.add("tag");
+      tag.innerHTML = `${option.innerText} <span data-value="${val}">&times;</span>`;
+      selectedItems.appendChild(tag);
+    });
+
+    if (selectedValues.length === 0) {
+      selectedItems.innerHTML = '<span class="placeholder">Click to select services...</span>';
+    }
+
+    servicesInput.value = JSON.stringify(selectedValues);
+  }
+
+  // remove tag
+  selectedItems.addEventListener("click", (e) => {
+    if (e.target.tagName === "SPAN" && e.target.getAttribute("data-value")) {
+      const value = e.target.getAttribute("data-value");
+      selectedValues = selectedValues.filter(v => v !== value);
+      renderTags();
+    }
+  });
+
+  // close dropdown when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!multiSelect.contains(e.target)) {
+      options.style.display = "none";
+    }
+  });
+</script>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const bookingData = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    services: document.getElementById("servicesInput").value, // multi-select
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+  };
+
+  try {
+    const res = await fetch("http://localhost:5000/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(bookingData),
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      alert("✅ Appointment booked successfully!");
+      document.getElementById("bookingForm").reset();
+    } else {
+      alert("❌ Error: " + data.message);
+    }
+  } catch (err) {
+    alert("⚠️ Something went wrong: " + err.message);
+  }
+});
+</script>
+
+
+<script src="script.js" defer></script>
+</html>

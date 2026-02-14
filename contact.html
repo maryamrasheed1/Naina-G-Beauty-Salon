@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Naina G Beauty Salon</title>
+  <link rel="stylesheet" href="contact.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="icon" type="image/png" href="favicon.png">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+   <!-- Separate HEADER -->
+<header class="site-header">
+  <div class="header-flex">
+     <!-- Hamburger toggle button for mobile -->
+          <button id="menuToggle" class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </button>
+    <div class="header-logo">
+      <img src="logoo.png" alt="Naina G Beauty Salon Logo" />
+    </div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" >About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html"class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <!-- CONTACT HERO -->
+  <section class="contact-hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>We’d love to hear from you! Get in touch below.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT INFO + FORM -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-flex">
+      <div class="contact-info">
+        <h2>Our Salon</h2>
+        <p><strong>Address:</strong> 16 H Sultan Town Raiwand Road, Lahore.</p>
+        <p><strong>Phone:</strong> +923244343300</p>
+        <p><strong>Email:</strong> nainagbeautysalon@gmail.com</p>
+        <p><strong>Hours:</strong> Mon-Sun 10:00 AM - 10:00 PM</p>
+      </div>
+      <div class="contact-form-container">
+        <h2>Send a Message</h2>
+        <form id="contactForm" class="contact-form">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required/>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required/>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn-primary">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="final-hero">
+  <div class="final-hero-content">
+    <h2>Still have questions?</h2>
+    <p>We’re just a message away. Our team is here to help you with anything you need — support, inquiries, or collaborations.</p>
+    <a href="#contact" class="final-cta-button">Get in Touch Again</a>
+  </div>
+</section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <img src="logoo.png" alt="Naina G Beauty Logo" class="footer-logo" />
+      </div>
+      <div class="footer-address">
+  <h3>Address</h3>
+  <p>
+    <a href="https://www.google.com/maps?q=16+H+Sultan+Town,+Lahore,+Pakistan" target="_blank" class="map-link">
+      <i class="fas fa-map-marker-alt"></i> 16 H Sultan Town, Lahore, Pakistan
+    </a>
+  </p>
+  <p>Phone: <a href="tel:+923224242402">+92 322 4242402</a></p>
+</div>
+      <div class="footer-social-section">
+        <h3>Connect With Us</h3>
+        <div class="footer-social">
+          <a href="https://www.youtube.com/@Nainagbeautysalon" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.instagram.com/naina_g_beauty_salon/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/92324434330" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="back-to-top" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Naina G Beauty Salon | All rights reserved.</p>
+    </div>
+  </footer>
+  <div id="toast"></div>
+
+</body>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.navbar ul');
+
+  // Toggle menu open/close
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation(); // Prevent click from bubbling to document
+    navLinks.classList.toggle('show');
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('show') && !navLinks.contains(e.target) && !toggle.contains(e.target)) {
+      navLinks.classList.remove('show');
+    }
+  });
+</script>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  try {
+    const res = await fetch("http://localhost:5000/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, message }),
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      alert("✅ Message sent successfully!");
+      document.getElementById("contactForm").reset();
+    } else {
+      alert("❌ Error: " + data.message);
+    }
+  } catch (err) {
+    alert("⚠️ Something went wrong: " + err.message);
+  }
+});
+</script>
+
+<script src="script.js"></script>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Register</title>
+  <link rel="stylesheet" href="register.css" />
+   <link rel="icon" type="image/png" href="favicon.png">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <div class="container">
+    <!-- Left Visual -->
+    <div class="image-side"></div>
+
+    <!-- Right Form -->
+    <div class="form-side slide-in">
+      <h2>Admin Registration</h2>
+      <form id="adminRegisterForm">
+        <label for="adminName">Name</label>
+        <input type="text" id="adminName" name="name" placeholder="Enter name" required />
+
+        <label for="adminEmail">Email</label>
+        <input type="email" id="adminEmail" name="email" placeholder="Enter email" required />
+
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" name="password" placeholder="Enter password" required />
+
+        <label for="adminConfirmPassword">Confirm Password</label>
+        <input type="password" id="adminConfirmPassword" name="confirmPassword" placeholder="Confirm password" required />
+
+        <button type="submit">Register</button>
+
+        <p class="login-link">
+          Already have an account? <a href="admin-login.html">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-message" style="display: none;"></div>
+
+<script>
+  document.getElementById('adminRegisterForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('adminName').value.trim();
+    const email = document.getElementById('adminEmail').value.trim();
+    const password = document.getElementById('adminPassword').value.trim();
+    const confirmPassword = document.getElementById('adminConfirmPassword').value.trim();
+
+    if (password !== confirmPassword) {
+      showToast('Passwords do not match');
+      return;
+    }
+const API_BASE_URL = "http://localhost:5000";
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        showToast('Registration successful!');
+        setTimeout(() => {
+          window.location.href = 'admin-login.html';
+        }, 1500);
+      } else {
+        showToast(data.message || 'Registration failed');
+      }
+    } catch (error) {
+      console.error('Registration Error:', error);
+      showToast('An error occurred. Please try again.');
+    }
+  });
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.display = 'block';
+    setTimeout(() => (toast.style.display = 'none'), 3000);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel</title>
+
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+  <link rel="icon" href="favicon.png" type="image/png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <h1>Admin Panel</h1>
+    <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+  </header>
+
+  <!-- NAV + SECTIONS -->
+  <div class="admin-container">
+    <nav>
+      <button class="admin-link active" data-section="bookings" type="button">Bookings</button>
+      <button class="admin-link" data-section="messages" type="button">Messages</button>
+    </nav>
+
+    <!-- BOOKINGS -->
+    <section id="bookings" class="admin-section">
+      <h2>All Bookings</h2>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="bookingTable">
+          <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Service</th>
+            <th>Date</th><th>Time</th><th>Booked At</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr><td colspan="7">Loading bookings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section id="messages" class="admin-section" hidden>
+      <h2>Messages</h2>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="messageTable">
+          <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Received At</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr><td colspan="6">Loading messages...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+
+  <!-- Your logic -->
+  <script src="admin.js" type="module"></script>
+</body>
+</html>
